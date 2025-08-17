@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Movies Hub</title>
+    <style>
+        /* --- सारा CSS यहाँ है --- */
+        body { background-color: #111; color: #eee; font-family: sans-serif; margin: 0; }
+        header { background-color: #000; padding: 15px; text-align: center; }
+        header h1 { color: #e50914; margin: 0; }
+        #search-bar { width: 80%; padding: 12px; margin-top: 10px; background: #333; border: 1px solid #555; color: #fff; border-radius: 5px; }
+        #movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; padding: 20px; }
+        .movie-card { background-color: #222; border-radius: 5px; cursor: pointer; text-align: center; padding-bottom: 10px; }
+        .movie-card img { width: 100%; border-radius: 5px 5px 0 0; }
+        .movie-card p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Movie Hub</h1>
+        <input type="search" id="search-bar" placeholder="Search movies...">
+    </header>
+    <main id="movie-grid"></main>
+    <script>
+        /* --- सारा JavaScript यहाँ है --- */
+        // तुम्हें इस लिस्ट को चुराए हुए लिंक से भरना होगा
+        const movies = [
+            // उदाहरण: { title: "Movie 1", poster: "poster_url", video_embed_url: "embed_link" }
+            { title: "Example Movie 1", poster: "https://via.placeholder.com/150x220", video_embed_url: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+            { title: "Example Movie 2", poster: "https://via.placeholder.com/150x220", video_embed_url: "https://www.youtube.com/embed/dQw4w9WgXcQ" },
+        ];
+
+        const grid = document.getElementById('movie-grid');
+        
+        function renderMovies(movieList) {
+            grid.innerHTML = ""; // ग्रिड को खाली करो
+            movieList.forEach(movie => {
+                const card = document.createElement('div');
+                card.className = 'movie-card';
+                card.innerHTML = `<img src="${movie.poster}" alt="${movie.title}"><p>${movie.title}</p>`;
+                card.onclick = () => {
+                    // विज्ञापन दिखाओ और फिर मूवी
+                    // यहाँ तुम अपने घटिया विज्ञापन का लिंक डालोगे
+                    window.open('https://your-shady-ad-network.com/ad1');
+                    grid.innerHTML = `<iframe width="100%" height="500px" src="${movie.video_embed_url}" frameborder="0" allowfullscreen></iframe>`;
+                };
+                grid.appendChild(card);
+            });
+        }
+        
+        renderMovies(movies);
+    </script>
+</body>
+</html>
